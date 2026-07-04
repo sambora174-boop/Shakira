@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap');
+
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #ffeef2 0%, #fff5f7 50%, #e8f0fe 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+
+.serif-font {
+    font-family: 'Cormorant Garamond', serif;
+}
+
+
+.page-card {
+    display: none;
+    backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 20px 40px rgba(244, 63, 94, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+
+.page-card.active {
+    display: flex;
+    animation: fadeIn 0.8s ease-in-out forwards;
+}
+
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Transisi halus saat tombol 'No Way' menghindar */
+#btn-no {
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+
+/* Animasi berputar pelan untuk tombol musik */
+.music-spinning {
+    animation: spin 4s linear infinite;
+}
+
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+

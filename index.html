@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message From The Heart</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="flex items-center justify-center p-4 min-h-screen relative">
+
+
+    <audio id="backsound" loop>
+        <source src="musik.mp3" type="audio/mp3">
+    </audio>
+
+
+    <button id="music-toggle" onclick="toggleMusic()"
+        class="fixed top-6 right-6 z-50 w-10 h-10 rounded-full bg-white/80 backdrop-blur-md shadow-xs flex items-center justify-center text-lg cursor-pointer border border-rose-100 transition-all hover:scale-105 active:scale-95">
+        🎵
+    </button>
+    <!-- KARTU 1: WELCOME & START -->
+    <div id="page-1"
+        class="page-card active max-w-md w-full rounded-3xl p-8 flex flex-col items-center text-center relative z-20">
+        <div class="flex items-center justify-center space-x-4 mb-6 text-2xl animate-pulse">
+            <span>🌹</span><span>🤍</span><span>🌹</span>
+        </div>
+        <h2 class="tracking-[0.2em] text-xs text-gray-400 uppercase mb-2">A Message From The Heart</h2>
+        <p class="serif-font italic text-gray-500 text-lg mb-8">Just For You</p>
+
+        <h1 class="serif-font text-4xl text-rose-500 font-semibold mb-12">"Shakira"</h1>
+
+        <!-- PASTIKAN ONCLICK MENGARAH KE STARTJOURNEY -->
+        <button onclick="startJourney()"
+            class="relative z-30 text-xs tracking-widest text-gray-400 hover:text-rose-400 transition-all cursor-pointer uppercase border-b border-gray-200 pb-1">
+            tap to begin this journey
+        </button>
+    </div>
+
+
+    <div id="page-2" class="page-card max-w-md w-full rounded-3xl p-8 flex-col items-center text-center relative z-10">
+        <h2 class="tracking-[0.15em] text-xs text-gray-400 uppercase mb-2">Private Access</h2>
+        <h1 class="serif-font text-2xl text-gray-700 font-medium mb-1">Enter Secret PIN</h1>
+        <p class="text-xs text-rose-400/80 mb-6 italic">Enter the code that unlocks my heart... 🤍</p>
+
+        <div class="flex justify-center space-x-3 mb-8">
+            <span class="pin-dot w-3 h-3 rounded-full border border-rose-300 bg-transparent transition-all"></span>
+            <span class="pin-dot w-3 h-3 rounded-full border border-rose-300 bg-transparent transition-all"></span>
+            <span class="pin-dot w-3 h-3 rounded-full border border-rose-300 bg-transparent transition-all"></span>
+            <span class="pin-dot w-3 h-3 rounded-full border border-rose-300 bg-transparent transition-all"></span>
+        </div>
+
+
+        <div class="grid grid-cols-3 gap-4 w-full max-w-[280px] mb-4">
+            <button onclick="pressKey('1')"
+                class="w-16 h-16 rounded-full bg-white/60 text-gray-700 font-medium text-lg flex items-center justify-center hover:bg-rose-50 transition shadow-xs active:scale-95">1</button>
+            <button onclick="pressKey('2')"
+                class="w-16 h-16 rounded-full bg-white/60 text-gray-700 font-medium text-lg flex items-center justify-center hover:bg-rose-50 transition shadow-xs active:scale-95">2</button>
+            <button onclick="pressKey('3')"
+                class="w-16 h-16 rounded-full bg-white/60 text-gray-700 font-medium text-lg flex items-center justify-center hover:bg-rose-50 transition shadow-xs active:scale-95">3</button>
+            <button onclick="pressKey('4')"
+                class="w-16 h-16 rounded-full bg-white/60 text-gray-700 font-medium text-lg flex items-center justify-center hover:bg-rose-50 transition shadow-xs active:scale-95">4</button>
+            <button onclick="pressKey('5')"
+                class="w-16 h-16 rounded-full bg-white/60 text-gray-700 font-medium text-lg flex items-center justify-center hover:bg-rose-50 transition shadow-xs active:scale-95">5</button>
+            <button onclick="pressKey('6')"
+                class="w-16 h-16 rounded-full bg-white/60 text-gray-700 font-medium text-lg flex items-center justify-center hover:bg-rose-50 transition shadow-xs active:scale-95">6</button>
+            <button onclick="pressKey('7')"
+                class="w-16 h-16 rounded-full bg-white/60 text-gray-700 font-medium text-lg flex items-center justify-center hover:bg-rose-50 transition shadow-xs active:scale-95">7</button>
+            <button onclick="pressKey('8')"
+                class="w-16 h-16 rounded-full bg-white/60 text-gray-700 font-medium text-lg flex items-center justify-center hover:bg-rose-50 transition shadow-xs active:scale-95">8</button>
+            <button onclick="pressKey('9')"
+                class="w-16 h-16 rounded-full bg-white/60 text-gray-700 font-medium text-lg flex items-center justify-center hover:bg-rose-50 transition shadow-xs active:scale-95">9</button>
+            <div class="w-16 h-16"></div>
+            <button onclick="pressKey('0')"
+                class="w-16 h-16 rounded-full bg-white/60 text-gray-700 font-medium text-lg flex items-center justify-center hover:bg-rose-50 transition shadow-xs active:scale-95">0</button>
+            <button onclick="clearPin()"
+                class="text-xs uppercase tracking-wider text-gray-400 hover:text-rose-500 font-medium flex items-center justify-center transition">Clear</button>
+        </div>
+    </div>
+
+
+    <div id="page-3" class="page-card max-w-md w-full rounded-3xl p-8 flex-col items-center text-center relative z-10">
+        <p class="serif-font italic text-gray-500 text-lg mb-8 leading-relaxed px-4">"There's something I've been
+            holding inside for a while now..."</p>
+
+        <div onclick="nextPage(4)"
+            class="cursor-pointer group transform hover:scale-105 transition-transform my-8 relative flex flex-col items-center">
+            <span class="text-7xl mb-4 block">✉️</span>
+            <span
+                class="text-xs uppercase tracking-widest text-gray-400 group-hover:text-rose-500 transition-colors">Tap
+                to Open</span>
+        </div>
+    </div>
+
+
+    <div id="page-4" class="page-card max-w-md w-full rounded-3xl p-8 flex-col items-center text-center relative z-10">
+        <div
+            class="flex justify-between w-full text-[10px] uppercase tracking-widest text-gray-400 border-b border-gray-100 pb-3 mb-6">
+            <span>For Shakira</span>
+            <span>Always & Forever</span>
+        </div>
+        <div class="max-h-[320px] overflow-y-auto text-left px-2 mb-6 scrollbar-thin">
+            <h3 class="serif-font text-2xl font-semibold text-gray-800 mb-4">Dear Shakira,</h3>
+            <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                Jujur ya Kir, udah gak kehitung berapa kali aku pengen ngomongin hal ini ke kamu. But every time the
+                moment feels right, aku selalu ngerem duluan hehehe. Bukan karena aku ragu sama apa yang aku rasain,
+                tapi lebih karena kita kan baru kenal, and I just wanted to be sure that you feel the same way too. Tapi
+                emang dari awal kita kenal, I've always been genuinely attracted to you.
+            </p>
+            <p
+                class="text-sm text-gray-600 leading-relaxed mb-4 bg-rose-50/60 p-3 rounded-xl border border-rose-100/50 italic">
+                The way you laugh, caramu berbagi cerita seru dan random, the moments we both got shy, momen pas pertama
+                kali kita ngobrol di telepon, even the moment you first called me 'darling'... itu semua bener-bener
+                mengubah perasaanku. Bagiku, you've been more than just a friend since the very beginning, dan makin ke
+                sini, aku makin gak bisa bohong kalau kehadiran kamu itu selalu jadi alasan kenapa hariku kerasa jauh
+                lebih indah. You are so kind and understanding, pelan-pelan rasa nyaman ini berubah jadi sesuatu yang
+                jauh lebih dalam. Honestly, aku bersyukur banget bisa kenal dan sedekat ini sama kamu.
+            </p>
+            <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                Jadinya hari ini, aku gak mau takut lagi dan aku sudah siap. I want to be completely honest with you.
+                Sesuai sama yang aku bilang kemarin, aku mau jujur dan naruh seluruh rasa percayaku di kamu.
+            </p>
+            <p class="serif-font italic text-right text-rose-500 font-semibold text-lg mt-6">Forever yours, 🤍</p>
+        </div>
+        <button onclick="nextPage(5)"
+            class="w-full py-3 bg-gradient-to-r align-middle bg-rose-400 hover:bg-rose-500 text-white text-xs tracking-widest uppercase rounded-xl transition shadow-xs cursor-pointer font-medium">Continue
+            ✨</button>
+    </div>
+
+
+    <div id="page-5" class="page-card max-w-md w-full rounded-3xl p-6 flex-col items-center text-center relative z-10">
+        <h2 class="serif-font text-lg text-gray-700 font-medium mb-4">Some of my favourite moments with you 📸</h2>
+
+        <div
+            class="bg-white p-3 pb-4 shadow-md rounded-xl mb-6 w-full max-w-[200px] transform rotate-1 border border-gray-100 mx-auto">
+
+            <div
+                class="w-full aspect-[9/19] bg-gray-50 rounded-lg mb-3 overflow-hidden flex items-center justify-center transition-opacity duration-300">
+                <img id="gallery-img" src="img1.JPG" alt="Moments"
+                    class="w-full h-full object-cover transition-opacity duration-300">
+            </div>
+            <p id="gallery-caption" class="serif-font italic text-xs text-gray-500">The first photo that made me smile
+                🤍
+            </p>
+        </div>
+
+        <div class="flex justify-center space-x-6 items-center mb-4 relative z-30">
+
+            <div class="flex justify-center space-x-6 items-center mb-6">
+                <button onclick="prevPhoto()"
+                    class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-rose-50 hover:text-rose-500 transition cursor-pointer">‹</button>
+                <button onclick="nextPhoto()"
+                    class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:bg-rose-50 hover:text-rose-500 transition cursor-pointer">›</button>
+            </div>
+        </div>
+        <button onclick="nextPage(6)"
+            class="text-xs uppercase tracking-wider text-rose-400 font-semibold hover:text-rose-600 transition">There's
+            one more thing...</button>
+    </div>
+
+
+    <div id="page-6" class="page-card max-w-md w-full rounded-3xl p-8 flex-col items-center text-center relative z-10">
+        <h2 class="tracking-[0.2em] text-[10px] text-gray-400 uppercase mb-4">The Question</h2>
+        <h1 class="serif-font text-3xl font-bold text-gray-800 mb-4">Will you be my girlfriend?</h1>
+        <p class="text-xs text-gray-500 px-6 leading-relaxed mb-12">I mean this with every single piece of my heart.
+            I've been waiting so long to ask you this, Shakira. 🤍</p>
+
+        <div class="flex flex-row justify-center items-center gap-4 w-full px-4 relative min-h-[80px]">
+            <button id="btn-yes" onclick="acceptProposal()"
+                class="w-[45%] max-w-[160px] h-12 flex items-center justify-center bg-rose-400 hover:bg-rose-500 text-white font-medium text-xs tracking-widest uppercase rounded-xl transition-transform duration-300 shadow-md active:scale-95 cursor-pointer z-20">
+                Yes, I Do! 💖
+            </button>
+
+            <button id="btn-no" onmouseover="moveNoButton()" onclick="moveNoButton()"
+                class="w-[45%] max-w-[160px] h-12 flex items-center justify-center bg-white border border-gray-200 text-gray-400 text-xs tracking-widest uppercase rounded-xl shadow-xs z-20 transition-all duration-200">
+                No Way
+            </button>
+        </div>
+    </div>
+
+
+    <div id="page-7" class="page-card max-w-md w-full rounded-3xl p-8 flex-col items-center text-center relative z-10">
+        <div class="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center text-3xl mb-4 animate-bounce">
+            🎉
+        </div>
+        <h1 class="serif-font text-3xl font-bold text-rose-500 mb-1">She said YES!</h1>
+        <p class="text-xs text-gray-400 italic mb-6">You've made me the happiest person, Shakira 🤍</p>
+
+        <div class="w-full border-t border-gray-100 pt-4 text-left space-y-3 mb-6">
+            <h3 class="serif-font font-semibold text-gray-700 text-base">Thank You, Shakira! ✨</h3>
+            <p class="text-[13px] text-gray-500 leading-relaxed">
+                Starting from this moment, let's write the most beautiful chapters together. I promise to give you
+                my
+                very best, every single day.
+            </p>
+
+            <div class="pt-2">
+                <label for="crafie-message"
+                    class="block text-[11px] uppercase tracking-wider text-gray-400 mb-1.5 font-medium">Ada pesan
+                    atau
+                    alasan yang mau kamu sampein? 🤍</label>
+                <textarea id="crafie-message" rows="3" placeholder="Tulis di sini yaa..."
+                    class="w-full p-3 text-xs text-gray-600 bg-white/50 border border-rose-200 rounded-xl focus:outline-hidden focus:ring-1 focus:ring-rose-400 focus:border-rose-400 resize-none placeholder-gray-300 transition-all"></textarea>
+            </div>
+        </div>
+
+
+        <button id="btn-send-tele" onclick="kirimPesanCrafie()"
+            class="w-full py-3 bg-rose-400 hover:bg-rose-500 text-white text-xs tracking-widest uppercase rounded-xl transition shadow-md cursor-pointer font-medium flex items-center justify-center space-x-2 active:scale-95">
+            <span>SEND 💌</span>
+        </button>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
